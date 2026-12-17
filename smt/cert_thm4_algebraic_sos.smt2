@@ -1,0 +1,55 @@
+; Erdos Problem #699 (r02) - Theorem 4(b) Homogeneous Algebraic SOS Certificate
+; Proves in QF_NIA:
+;   1. Exact polynomial identity S^6 - 108*t^2*(S-2t)^2*(S-t)^2 == (S^2-6St+6t^2)^2 * (S^2+12t(S-t))
+;   2. Non-negativity of the SOS factors for all integers S > 0, 0 <= 2*t <= S
+;   3. UNSAT of 108*t^2*(S-2t)^2*(S-t)^2 > S^6 under S > 0, 0 <= 2*t <= S.
+(set-option :produce-unsat-cores true)
+(set-logic QF_NIA)
+(declare-const P_ineq Int)
+(declare-const P_sos Int)
+(declare-const Psq_ineq Int)
+(declare-const Psq_sos Int)
+(declare-const Q_ineq Int)
+(declare-const Q_sos Int)
+(declare-const S_id Int)
+(declare-const S_ineq Int)
+(declare-const S_sos Int)
+(declare-const case_id Int)
+(declare-const t_id Int)
+(declare-const t_ineq Int)
+(declare-const t_sos Int)
+(assert (! (let ((a!1 (* 108 (** t_id 2) (** (- S_id (* 2 t_id)) 2) (** (- S_id t_id) 2)))
+      (a!2 (** (+ (- (** S_id 2) (* 6 S_id t_id)) (* 6 (** t_id 2))) 2)))
+(let ((a!3 (* a!2 (+ (** S_id 2) (* 12 t_id (- S_id t_id))))))
+(let ((a!4 (and (distinct (- (** S_id 6) a!1) a!3))))
+  (=> (= case_id 0) a!4)))) :named case_sos_identity))
+(assert (! (let ((a!1 (= P_sos (+ (- (** S_sos 2) (* 6 S_sos t_sos)) (* 6 (** t_sos 2)))))
+      (a!2 (= Q_sos (+ (** S_sos 2) (* 12 t_sos (- S_sos t_sos))))))
+(let ((a!3 (and (> S_sos 0)
+                (>= t_sos 0)
+                (<= (* 2 t_sos) S_sos)
+                a!1
+                (= Psq_sos (* P_sos P_sos))
+                a!2
+                (or (< Psq_sos 0) (<= Q_sos 0) (< (* Psq_sos Q_sos) 0)))))
+  (=> (= case_id 1) a!3))) :named case_sos_nonnegativity))
+(assert (! (let ((a!1 (= P_ineq
+              (+ (- (** S_ineq 2) (* 6 S_ineq t_ineq)) (* 6 (** t_ineq 2)))))
+      (a!2 (= Q_ineq (+ (** S_ineq 2) (* 12 t_ineq (- S_ineq t_ineq)))))
+      (a!3 (* 108
+              (** t_ineq 2)
+              (** (- S_ineq (* 2 t_ineq)) 2)
+              (** (- S_ineq t_ineq) 2))))
+(let ((a!4 (and (> S_ineq 0)
+                (>= t_ineq 0)
+                (<= (* 2 t_ineq) S_ineq)
+                a!1
+                (= Psq_ineq (* P_ineq P_ineq))
+                a!2
+                (= (- (** S_ineq 6) a!3) (* Psq_ineq Q_ineq))
+                (>= Psq_ineq 0)
+                (> a!3 (** S_ineq 6)))))
+  (=> (= case_id 2) a!4))) :named case_thm4_direct_ineq))
+(assert (! (or (= case_id 0) (= case_id 1) (= case_id 2)) :named case_partition))
+(check-sat)
+(get-unsat-core)

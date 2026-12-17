@@ -1,0 +1,25 @@
+=== Erdos699 (r05) ===
+✔ [2/12] Built Erdos699.GapFilter (688ms)
+✔ [4/12] Built Erdos699.SOS (4.6s)
+✔ [6/12] Built Erdos699.NonMultiples (6.3s)
+✔ [8/12] Built Erdos699.FiniteChecks (9.5s)
+✔ [10/12] Built Erdos699 (377ms)
+Build completed successfully (12 jobs).
+replaying Erdos699
+replaying Erdos699.FiniteChecks
+replaying Erdos699.NonMultiples
+replaying Erdos699.SOS
+replaying Erdos699.GapFilter
+=== Erdos699R06 (r06) ===
+✔ [2/12] Built Erdos699R06.KummerCarry (2.8s)
+✔ [4/12] Built Erdos699R06.WheelBound (9.5s)
+✔ [6/12] Built Erdos699R06.I8Exclusions (13s)
+✔ [8/12] Built Erdos699R06.StrictWitnesses (7.0s)
+✔ [10/12] Built Erdos699R06 (381ms)
+Build completed successfully (12 jobs).
+replaying Erdos699R06
+replaying Erdos699R06.StrictWitnesses
+replaying Erdos699R06.I8Exclusions
+replaying Erdos699R06.WheelBound
+replaying Erdos699R06.KummerCarry
+ERDOS699_LEAN_ALL_PASS

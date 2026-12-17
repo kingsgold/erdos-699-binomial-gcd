@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these verified witnesses, primality certificates, SMT proofs, or Lean 4 formalizations, please cite this repository."
+title: "Computational and Formal Advances on the Erdos-Szekeres Binomial GCD Conjecture (Erdos Problem #699)"
+authors:
+  - family-names: "Li"
+    given-names: "Zining"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/kingsgold/erdos-699-binomial-gcd"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-17"
+keywords:
+  - Erdos problem 699
+  - binomial coefficients
+  - Kummer theorem
+  - Lean 4
+  - SMT

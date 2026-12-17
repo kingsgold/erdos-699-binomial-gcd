@@ -1,0 +1,30 @@
+{
+  "description": "Benchmark suite for Erdős Problem #699 independent deterministic verifier",
+  "strict_exceptions_A399402": [
+    {"n": 10, "i": 3, "j": 5, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 3, "note": "OEIS A399402"},
+    {"n": 16, "i": 2, "j": 6, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 2, "note": "OEIS A399402"},
+    {"n": 28, "i": 3, "j": 14, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 3, "note": "OEIS A399402"},
+    {"n": 28, "i": 5, "j": 14, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 5, "note": "OEIS A399402"},
+    {"n": 244, "i": 3, "j": 122, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 3, "note": "OEIS A399402"},
+    {"n": 512, "i": 2, "j": 147, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 2, "note": "OEIS A399402"},
+    {"n": 2048, "i": 2, "j": 713, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 2, "note": "OEIS A399402"},
+    {"n": 2188, "i": 3, "j": 1094, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 3, "note": "OEIS A399402"},
+    {"n": 1594324, "i": 3, "j": 797162, "expected_main_holds": true, "expected_strict_holds": false, "expected_max_prime_ge_i": 3, "note": "OEIS A399402"}
+  ],
+  "positive_controls": [
+    {"n": 10, "i": 2, "j": 4, "expected_main_holds": true, "expected_strict_holds": true},
+    {"n": 15, "i": 4, "j": 7, "expected_main_holds": true, "expected_strict_holds": true},
+    {"n": 30, "i": 5, "j": 11, "expected_main_holds": true, "expected_strict_holds": true},
+    {"n": 100, "i": 7, "j": 33, "expected_main_holds": true, "expected_strict_holds": true},
+    {"n": 1000003, "i": 3, "j": 500000, "expected_main_holds": true, "expected_strict_holds": true},
+    {"n": 1000000000000, "i": 3, "j": 123456789012, "expected_main_holds": true, "expected_strict_holds": true}
+  ],
+  "invalid_inputs": [
+    {"n": 10, "i": 0, "j": 5, "reason": "i < 1"},
+    {"n": 10, "i": 5, "j": 5, "reason": "i >= j"},
+    {"n": 10, "i": 3, "j": 6, "reason": "2*j > n"},
+    {"n": 10, "i": 6, "j": 3, "reason": "i >= j and 2*i > n"},
+    {"n": 3, "i": 1, "j": 2, "reason": "2*j > n"},
+    {"n": -10, "i": 3, "j": 5, "reason": "n < 4"}
+  ]
+}

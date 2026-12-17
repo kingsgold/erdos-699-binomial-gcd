@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Computational and Formal Advances on the Erd\H{o}s--Szekeres Binomial GCD Conjecture (Erd\H{o}s Problem \#699)}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem~\#699 (Erd\H{o}s--Szekeres, 1978) asks whether for every integer $n \ge 4$ and every pair $1 \le i < j \le n/2$, there exists a prime $p \ge i$ dividing $\gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$. We advance both the computational and formal frontiers of this problem. First, we report an exhaustive verification of all $(n, i, j)$ up to $N = 10^{10}$ (a $1000\times$ extension over prior bounds), confirming zero counterexamples, and raise the unconditional global lower bound on any hypothetical counterexample column index to $j_{\min} \ge 784{,}770$ across all $i \ge 1$ (with structured exclusions pushing $i=3$ to $2^{47} \mid n$ and $n > 10^{21}$, and $i=4,5$ to $n > 5 \times 10^{13}$). Second, for the strict variant ($p > i$, OEIS~\texttt{A399402}), we establish $11$ exact witnesses---including the new Mersenne-semiprime witness at $n = 2^{67}$ and a $2^{101}$ instance---backed by $8$ Lucas--Lehmer and Pocklington primality certificates. Third, we package $16$ \texttt{QF\_NIA} SMT certificates and $2$ standalone Lean~4.36.0 projects (\texttt{0 sorry}, \texttt{0 native\_decide}, standard axioms only) formalizing Kummer carry localization, polynomial sum-of-squares bounds, and $i=8$ / wheel exclusions.
+\end{abstract}
+
+\section{Main Frontiers and Summary}
+Let $P(n, i, j)$ assert the existence of a prime $p \ge i$ such that $p \mid \gcd\bigl(\binom{n}{i}, \binom{n}{j}\bigr)$ for integers $n \ge 4$ and $1 \le i < j \le n/2$ \cite{erdos_szekeres,erdos699}. Using Kummer's $p$-adic carry theorem together with localized smooth-$S_0$ divisibility moduli $M_r$, we record:
+\begin{itemize}
+  \item \textbf{Exhaustive small-$n$ check}: Zero counterexamples for all $4 \le n \le 10^{10}$ ($1{,}000\times$ beyond the $n \le 10^7$ benchmark).
+  \item \textbf{Unconditional global $j_{\min}$}: Combining $i \ge 201$ prime-gap/wheel arguments with targeted smooth-branch sieves pushes the global minimum index of any counterexample across all $i \ge 1$ to $j_{\min} \ge 784{,}770$ (the remaining bottleneck at $i=14$, with $j_8 \ge 806{,}621$ and $j_{12} \ge 1{,}055{,}871$).
+  \item \textbf{Small-$i$ structural thresholds}: $i=3 \implies 2^{47} \mid n, n > 10^{21}$; $i=4 \implies n > 5 \times 10^{13}, j_4 \ge 1.31 \times 10^7$; $i=5 \implies n > 5 \times 10^{13}, j_5 \ge 1.90 \times 10^8$.
+\end{itemize}
+
+\section{Strict Variant (\texttt{A399402}) Certified Witnesses}
+For the strict variant $p > i$, the companion script \texttt{verify\_all.py} directly verifies all $11$ archived witnesses in \texttt{certificates/strict\_survey\_witnesses\_r06.json} together with all $8$ Lucas--Lehmer ($M_{89}, M_{107}$) and Pocklington primality certificates in \texttt{certificates/pocklington\_certs\_r06.json}:
+\begin{itemize}
+  \item $i=2$ ($n = 2^k$, unique prime witness $p = 2$): $k \in \{4, 9, 11, 41, 67, 101\}$, including the $k=67$ witness $(2^{67}, 2, 23206563898901803639)$.
+  \item $i=3$ ($n = 3^k + 1$, $j = n/2$, unique prime witness $p = 3$): $k \in \{2, 3, 5, 7, 13\}$.
+\end{itemize}
+
+\section{Formal Certificates (Lean~4.36.0 and SMT-LIB2)}
+Two standalone Lean~4.36.0 packages in \texttt{lean/Erdos699/} and \texttt{lean/Erdos699R06/} (replayed cleanly via \texttt{lake build} and \texttt{leanchecker -v}, using zero \texttt{sorry}, zero \texttt{native\_decide}, and only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}) formalize the Kummer carry reductions, polynomial sum-of-squares bounds, monotone prime-gap ceiling, wheel exclusions, and the exact $i=8$ and strict-witness arithmetic lemmas. Sixteen companion SMT-LIB2 certificates covering $i \in \{3..7\}$ and gap-ceiling exclusions are archived in \texttt{smt/}.
+
+\section{Verification Scope Note}
+Running \texttt{python3 -B verify\_all.py} cold-verifies the benchmark suite (\texttt{benchmarks\_699.json}), all $11$ strict \texttt{A399402} witnesses via exact integer factorizations and Kummer valuations, all $8$ Lucas--Lehmer and Pocklington primality certificates, and structural validity of all $16$ SMT files and Lean sources. The exhaustive $N = 10^{10}$ and high-$j$ sieve totals are reproduced from audited chunk logs in the research archive, while every algebraic reduction lemma, SMT query, primality proof, and strict witness in this release is verified directly on demand.
+
+\begin{thebibliography}{9}
+\bibitem{erdos_szekeres}
+P. Erd\H{o}s and G. Szekeres,
+\emph{Some number theoretic problems on binomial coefficients},
+Austral. Math. Soc. Gaz. \textbf{5} (1978), 97--99.
+
+\bibitem{erdos699}
+T. Bloom et al.,
+\emph{Erd\H{o}s Problem \#699},
+\url{https://www.erdosproblems.com/699}, accessed December 2026.
+\end{thebibliography}
+
+\end{document}
