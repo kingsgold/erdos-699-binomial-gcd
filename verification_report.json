@@ -1,13 +1,28 @@
 {
   "status": "VERIFIED_ALL_PASS",
+  "version": "2.0.0",
   "benchmarks": {
     "strict_exceptions": 9,
     "positive_controls": 6,
     "invalid_inputs": 6
   },
-  "strict_witnesses_verified": 11,
-  "primality_certs_verified": 8,
-  "total_primes_verified": 31,
+  "r06": {
+    "strict_witnesses_verified": 11,
+    "primality_certs_verified": 8,
+    "lucas_lehmer_certs": 2,
+    "pocklington_certs": 6,
+    "total_primes_verified": 31
+  },
+  "r07": {
+    "strict_witnesses_verified": 13,
+    "primality_certs_verified": 20,
+    "lucas_lehmer_certs": 3,
+    "pocklington_certs": 17,
+    "total_primes_verified": 80,
+    "global_j_min_all_i_ge_1": 1371245,
+    "bottleneck_i": 8,
+    "wheel_j_floor_on_201_to_I_cut": 53042024
+  },
   "smt_files": 16,
-  "lean_files": 12
+  "lean_files": 29
 }

@@ -1,5 +1,6 @@
 lean/Erdos699/.lake/
 lean/Erdos699R06/.lake/
+lean/Erdos699R07/.lake/
 __pycache__/
 *.pyc
 *.aux
@@ -7,4 +8,6 @@ __pycache__/
 *.out
 *.toc
 PUBLISH_HANDOFF.md
+PUBLISH_HANDOFF_v2.md
 erdos699_publish_bundle.tar.gz
+erdos699_v2_publish_bundle.tar.gz

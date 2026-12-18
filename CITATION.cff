@@ -6,9 +6,10 @@ authors:
     given-names: "Zining"
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/kingsgold/erdos-699-binomial-gcd"
+doi: "10.5281/zenodo.25341167"
 license: "MIT"
-version: "1.0.0"
-date-released: "2026-12-17"
+version: "2.0.0"
+date-released: "2026-12-18"
 keywords:
   - Erdos problem 699
   - binomial coefficients

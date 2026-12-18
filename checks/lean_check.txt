@@ -22,4 +22,22 @@ replaying Erdos699R06.StrictWitnesses
 replaying Erdos699R06.I8Exclusions
 replaying Erdos699R06.WheelBound
 replaying Erdos699R06.KummerCarry
+=== Erdos699R07 (r07) ===
+Build completed successfully (34 jobs).
+replaying Erdos699R07
+replaying Erdos699R07.I9Exclusions
+replaying Erdos699R07.StrictCertsR07
+replaying Erdos699R07.I9Exclusions23
+replaying Erdos699R07.StrictCertsPow3
+replaying Erdos699R07.StrictCertsPow2A
+replaying Erdos699R07.StrictCerts137
+replaying Erdos699R07.StrictCerts149
+replaying Erdos699R07.I9Exclusion2j
+replaying Erdos699R07.I9Exclusion3j
+replaying Erdos699R07.I9Exclusion4j
+replaying Erdos699R07.PocklingtonCore
+replaying Erdos699R07.LegendreKummer
+replaying Erdos699R07.I9SmoothBase
+replaying Erdos699R07.FermatCore
+replaying Erdos699R07.PrimeCore
 ERDOS699_LEAN_ALL_PASS

@@ -1,0 +1,7 @@
+name = "Erdos699R07"
+version = "0.1.0"
+defaultTargets = ["Erdos699R07"]
+moreLeanArgs = ["--threads=1"]
+
+[[lean_lib]]
+name = "Erdos699R07"
